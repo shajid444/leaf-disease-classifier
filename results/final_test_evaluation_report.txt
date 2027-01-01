@@ -1,0 +1,33 @@
+FINAL TEST EVALUATION - SELECTED BASELINE
+============================================
+Checkpoint: models\rice_cnn.pth
+Architecture: RiceCNN (three convolutional blocks)
+Parameters: 101,699
+Checkpoint epoch: 9
+Best validation accuracy: 66.67%
+Seed: 42
+Split sizes: 84 training, 18 validation, 18 test
+Evaluation preprocessing: resize to 224 x 224, ToTensor, normalize with checkpoint mean and standard deviation
+
+Test accuracy: 38.89% (7/18)
+Correct predictions: 7
+Incorrect predictions: 11
+
+Classification report:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.25      0.33      0.29         6
+           Brown spot       0.56      0.83      0.67         6
+            Leaf smut       0.00      0.00      0.00         6
+
+             accuracy                           0.39        18
+            macro avg       0.27      0.39      0.32        18
+         weighted avg       0.27      0.39      0.32        18
+
+Confusion matrix (rows=actual, columns=predicted):
+Class order: Bacterial leaf blight, Brown spot, Leaf smut
+[[2, 3, 1], [1, 5, 0], [5, 1, 0]]
+
+Per-image predictions and correctness: results\final_test_predictions.csv
+Prediction confidence is a model probability estimate, not a guarantee of correctness.
+This evaluation uses the test set only for final reporting; it was not used to select the model.

@@ -1,0 +1,163 @@
+{
+  "total_images": 120,
+  "class_names": [
+    "Bacterial leaf blight",
+    "Brown spot",
+    "Leaf smut"
+  ],
+  "split_counts": {
+    "Bacterial leaf blight": {
+      "train": 28,
+      "val": 6,
+      "test": 6
+    },
+    "Brown spot": {
+      "train": 28,
+      "val": 6,
+      "test": 6
+    },
+    "Leaf smut": {
+      "train": 28,
+      "val": 6,
+      "test": 6
+    }
+  },
+  "corrupt_or_unreadable": [],
+  "exact_byte_duplicate_groups": [],
+  "pixel_identical_duplicate_groups": [],
+  "near_duplicate_candidates_phash_distance_at_most_8": [
+    {
+      "path_a": "D:\\rice-leaf-disease-classifier\\dataset\\raw\\Brown spot\\DSC_0299.JPG",
+      "class_a": "Brown spot",
+      "split_a": "train",
+      "path_b": "D:\\rice-leaf-disease-classifier\\dataset\\raw\\Brown spot\\DSC_0300.JPG",
+      "class_b": "Brown spot",
+      "split_b": "train",
+      "hamming_distance": 8
+    }
+  ],
+  "image_statistics": {
+    "Bacterial leaf blight": {
+      "train": {
+        "count": 28,
+        "dimensions": [
+          "3081x897"
+        ],
+        "mean_brightness_0_255": 187.1,
+        "mean_contrast_0_255": 54.7,
+        "mean_sharpness_proxy": 131.1
+      },
+      "val": {
+        "count": 6,
+        "dimensions": [
+          "3081x897"
+        ],
+        "mean_brightness_0_255": 187.9,
+        "mean_contrast_0_255": 56.1,
+        "mean_sharpness_proxy": 109.6
+      },
+      "test": {
+        "count": 6,
+        "dimensions": [
+          "3081x897"
+        ],
+        "mean_brightness_0_255": 181.2,
+        "mean_contrast_0_255": 56.6,
+        "mean_sharpness_proxy": 111.3
+      }
+    },
+    "Brown spot": {
+      "train": {
+        "count": 28,
+        "dimensions": [
+          "1200x900",
+          "1504x323",
+          "1530x371",
+          "296x88",
+          "3081x897",
+          "316x127",
+          "340x94",
+          "359x168",
+          "427x193",
+          "467x104",
+          "699x197",
+          "763x268",
+          "765x224",
+          "766x250",
+          "768x514"
+        ],
+        "mean_brightness_0_255": 183.8,
+        "mean_contrast_0_255": 50.0,
+        "mean_sharpness_proxy": 146.9
+      },
+      "val": {
+        "count": 6,
+        "dimensions": [
+          "1480x279",
+          "3081x897",
+          "617x244"
+        ],
+        "mean_brightness_0_255": 185.8,
+        "mean_contrast_0_255": 52.0,
+        "mean_sharpness_proxy": 236.7
+      },
+      "test": {
+        "count": 6,
+        "dimensions": [
+          "286x92",
+          "3081x897",
+          "311x170",
+          "456x124"
+        ],
+        "mean_brightness_0_255": 175.6,
+        "mean_contrast_0_255": 47.0,
+        "mean_sharpness_proxy": 108.5
+      }
+    },
+    "Leaf smut": {
+      "train": {
+        "count": 28,
+        "dimensions": [
+          "250x200",
+          "3081x897",
+          "4160x2340",
+          "503x174",
+          "510x383",
+          "537x216",
+          "562x217",
+          "565x233",
+          "614x409",
+          "741x291",
+          "946x255",
+          "948x211"
+        ],
+        "mean_brightness_0_255": 172.9,
+        "mean_contrast_0_255": 56.7,
+        "mean_sharpness_proxy": 201.8
+      },
+      "val": {
+        "count": 6,
+        "dimensions": [
+          "301x71",
+          "3081x897",
+          "367x73",
+          "948x233"
+        ],
+        "mean_brightness_0_255": 172.6,
+        "mean_contrast_0_255": 55.7,
+        "mean_sharpness_proxy": 138.7
+      },
+      "test": {
+        "count": 6,
+        "dimensions": [
+          "250x200",
+          "3081x897",
+          "376x80"
+        ],
+        "mean_brightness_0_255": 193.9,
+        "mean_contrast_0_255": 47.4,
+        "mean_sharpness_proxy": 117.6
+      }
+    }
+  }
+}

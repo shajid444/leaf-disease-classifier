@@ -1,0 +1,51 @@
+RICE LEAF DISEASE - FIXED TEST SPLIT EVALUATION
+=======================================================
+Seed: 42
+Checkpoint: D:\rice-leaf-disease-classifier\models\rice_cnn.pth
+Checkpoint epoch: 9
+Checkpoint best validation accuracy: 0.6666666666666666
+Device: cpu
+Test images: 18
+Test accuracy: 38.89%
+
+CONFUSION MATRIX
+Rows: actual; Columns: predicted
+
+Actual / Predicted | Bacterial leaf blight | Brown spot | Leaf smut
+Bacterial leaf blight | 2 | 3 | 1
+Brown spot | 1 | 5 | 0
+Leaf smut | 5 | 1 | 0
+
+CLASSIFICATION REPORT
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.25      0.33      0.29         6
+           Brown spot       0.56      0.83      0.67         6
+            Leaf smut       0.00      0.00      0.00         6
+
+             accuracy                           0.39        18
+            macro avg       0.27      0.39      0.32        18
+         weighted avg       0.27      0.39      0.32        18
+
+PER-CLASS PREDICTION COUNTS
+Bacterial leaf blight: correct=2, incorrect=4, support=6
+Brown spot: correct=5, incorrect=1, support=6
+Leaf smut: correct=0, incorrect=6, support=6
+
+MISCLASSIFIED TEST IMAGES
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0336.jpg | actual=Leaf smut | predicted=Bacterial leaf blight | confidence=0.4745
+D:\rice-leaf-disease-classifier\dataset\raw\Brown spot\DSC_0301.JPG | actual=Brown spot | predicted=Bacterial leaf blight | confidence=0.4695
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0399.JPG | actual=Bacterial leaf blight | predicted=Brown spot | confidence=0.4842
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0393.JPG | actual=Bacterial leaf blight | predicted=Brown spot | confidence=0.5617
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0500.jpg | actual=Leaf smut | predicted=Brown spot | confidence=0.9272
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0330.jpg | actual=Leaf smut | predicted=Bacterial leaf blight | confidence=0.4872
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0327.JPG | actual=Leaf smut | predicted=Bacterial leaf blight | confidence=0.5003
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0315.jpg | actual=Leaf smut | predicted=Bacterial leaf blight | confidence=0.4996
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0504.jpg | actual=Leaf smut | predicted=Bacterial leaf blight | confidence=0.4581
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0403.JPG | actual=Bacterial leaf blight | predicted=Brown spot | confidence=0.4340
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0370.jpg | actual=Bacterial leaf blight | predicted=Leaf smut | confidence=0.5171
+
+CLASS-SPECIFIC PREDICTION BIAS
+Bacterial leaf blight: predicted for 8 test images
+Brown spot: predicted for 9 test images
+Leaf smut: predicted for 1 test images

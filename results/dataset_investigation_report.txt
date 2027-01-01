@@ -1,0 +1,54 @@
+RICE LEAF DATASET INVESTIGATION
+====================================
+Images discovered: 120
+Readable images: 120
+Corrupt/unreadable images: 0
+Exact byte duplicate groups: 0
+Pixel-identical duplicate groups: 0
+Near-duplicate candidates (pHash Hamming distance <= 8): 1
+
+CLASS COUNTS BY FIXED SPLIT
+Class | Train | Validation | Test | Total
+Bacterial leaf blight | 28 | 6 | 6 | 40
+Brown spot | 28 | 6 | 6 | 40
+Leaf smut | 28 | 6 | 6 | 40
+
+IMAGE CHARACTERISTICS (class / split)
+Bacterial leaf blight / train: n=28; dimensions=['3081x897']; mean brightness=187.1; mean contrast=54.7; sharpness proxy=131.1
+Bacterial leaf blight / val: n=6; dimensions=['3081x897']; mean brightness=187.9; mean contrast=56.1; sharpness proxy=109.6
+Bacterial leaf blight / test: n=6; dimensions=['3081x897']; mean brightness=181.2; mean contrast=56.6; sharpness proxy=111.3
+Brown spot / train: n=28; dimensions=['1200x900', '1504x323', '1530x371', '296x88', '3081x897', '316x127', '340x94', '359x168', '427x193', '467x104', '699x197', '763x268', '765x224', '766x250', '768x514']; mean brightness=183.8; mean contrast=50.0; sharpness proxy=146.9
+Brown spot / val: n=6; dimensions=['1480x279', '3081x897', '617x244']; mean brightness=185.8; mean contrast=52.0; sharpness proxy=236.7
+Brown spot / test: n=6; dimensions=['286x92', '3081x897', '311x170', '456x124']; mean brightness=175.6; mean contrast=47.0; sharpness proxy=108.5
+Leaf smut / train: n=28; dimensions=['250x200', '3081x897', '4160x2340', '503x174', '510x383', '537x216', '562x217', '565x233', '614x409', '741x291', '946x255', '948x211']; mean brightness=172.9; mean contrast=56.7; sharpness proxy=201.8
+Leaf smut / val: n=6; dimensions=['301x71', '3081x897', '367x73', '948x233']; mean brightness=172.6; mean contrast=55.7; sharpness proxy=138.7
+Leaf smut / test: n=6; dimensions=['250x200', '3081x897', '376x80']; mean brightness=193.9; mean contrast=47.4; sharpness proxy=117.6
+
+
+VERIFIED FINDINGS
+- All 120 files decode and pass Pillow's image verification.
+- The split is balanced: 28 train, 6 validation, and 6 test images per class.
+- No exact byte duplicates or decoded pixel-identical pairs were found.
+- One same-class Brown spot near-duplicate candidate was flagged: DSC_0299.JPG and DSC_0300.JPG (perceptual-hash distance 8/64). Visual comparison shows similar leaves and lesion placement, but they are not pixel-identical. Both are in training, so this candidate does not cross a split boundary.
+- Visual sheets show consistent long, isolated leaves on light backgrounds for Bacterial leaf blight; Brown spot images often show round/oval lesions but include noticeably mixed image sizes and cropping; Leaf smut includes both pale-background full-leaf views and darker, tighter close-ups with elongated reddish-brown streaks.
+- Leaf smut's six test images look unlike some training examples: the test subset has mean grayscale brightness 193.9 versus 172.9 in training, mean contrast 47.4 versus 56.7, and sharpness proxy 117.6 versus 201.8. These are descriptive statistics, not significance tests, and the test group is small (n=6).
+- The image pipeline resizes every image directly to 224x224, then normalizes using mean [0.485, 0.456, 0.406] and standard deviation [0.229, 0.224, 0.225]. Training additionally applies horizontal flip, rotation up to 10 degrees, and brightness/contrast jitter of 0.1. Validation and test use resize and normalization only.
+
+HYPOTHESES / CAUTIONS
+- The pronounced differences in capture style, crop, resolution, and background could let the model learn image-source cues instead of disease cues. This is especially plausible for Leaf smut; these observations do not prove the cause of its low F1.
+- Several source images are extremely wide (for example 3081x897), while others are small crops or portrait/landscape photos. Resizing all directly to a square can distort lesion shape and leaf geometry. This happens in all splits and may change useful visual evidence.
+- The augmentation preview retains visible lesions after flip, rotation, and color jitter, so this sample does not show lesion removal. However, rotation creates black triangular fill areas in the corners while the source background is light. This introduces an artificial background cue. Brightness/contrast jitter could still weaken subtle lesion-color cues in other images; this audit does not establish an effect on model performance.
+- Labels cannot be biologically confirmed from folder names alone. No definitive mislabel can be called from this automated audit; borderline cases need review by a knowledgeable annotator.
+
+RECOMMENDED NEXT STEPS (NO CHANGES MADE HERE)
+- Have a plant-disease-aware reviewer verify questionable labels and the near-duplicate candidate.
+- Inspect whether images from the same original leaf/capture session are split across train and test; use source/plant-group splits if these related samples can be identified.
+- Compare aspect-preserving resize/padding with direct square resize in a controlled future experiment.
+- Review augmentation previews and consider limiting color jitter if disease color is a key cue; do not make a change without validation.
+- Obtain more diverse, consistently captured images, especially Leaf smut, then evaluate on a genuinely independent set.
+
+LABEL REVIEW LIMIT
+Folder placement is verified from the dataset structure. Image decoding and visual inspection can flag suspicious examples, but these checks cannot establish biological ground-truth labels; that requires expert review or trusted annotation provenance.
+
+P-HASH LIMIT
+Near-duplicate matches are candidates, not proof of duplicates. Perceptual similarity can also match visually similar leaves.

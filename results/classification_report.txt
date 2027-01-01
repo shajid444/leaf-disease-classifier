@@ -1,0 +1,11 @@
+Test Accuracy: 38.89%
+
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.25      0.33      0.29         6
+           Brown spot       0.56      0.83      0.67         6
+            Leaf smut       0.00      0.00      0.00         6
+
+             accuracy                           0.39        18
+            macro avg       0.27      0.39      0.32        18
+         weighted avg       0.27      0.39      0.32        18

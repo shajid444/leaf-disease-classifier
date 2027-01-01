@@ -1,0 +1,60 @@
+EXPERIMENT 3: CLASS-WEIGHTED CROSS-ENTROPY
+===============================================
+Seed: 42
+Fixed split: 84 training / 18 validation (unchanged)
+Class weights calculated from training labels only:
+  Bacterial leaf blight: count=28, weight=1.0000
+  Brown spot: count=28, weight=1.0000
+  Leaf smut: count=28, weight=1.0000
+Weight formula: total_training_samples / (number_of_classes * class_samples).
+
+Original baseline
+Selected epoch: 9
+Training accuracy: 54.76%
+Validation accuracy: 66.67%
+Training loss: 0.8512
+Validation loss: 0.8223
+Accuracy gap (training - validation): -11.90 percentage points
+Loss gap (training - validation): +0.0289
+Validation per-class report:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.67      1.00      0.80         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.67        18
+            macro avg       0.67      0.67      0.64        18
+         weighted avg       0.67      0.67      0.64        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [0, 6, 0], [2, 2, 2]]
+
+Class-weighted loss
+Selected epoch: 9
+Training accuracy: 54.76%
+Validation accuracy: 66.67%
+Training loss: 0.8512
+Validation loss: 0.8223
+Accuracy gap (training - validation): -11.90 percentage points
+Loss gap (training - validation): +0.0289
+Validation per-class report:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.67      1.00      0.80         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.67        18
+            macro avg       0.67      0.67      0.64        18
+         weighted avg       0.67      0.67      0.64        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [0, 6, 0], [2, 2, 2]]
+
+Validation-selected configuration: Original baseline
+All class weights are equal, so weighted CrossEntropyLoss is mathematically equivalent to ordinary CrossEntropyLoss for this split.
+The saved weighted checkpoint parameters exactly match the baseline.
+Validation loss is calculated with ordinary, unweighted CrossEntropyLoss for a like-for-like comparison.
+No held-out test images or test labels were loaded or evaluated.
+Training accuracy/loss are training-loop metrics from the selected epoch; training batches use the configured augmentation.

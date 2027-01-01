@@ -1,0 +1,58 @@
+PREPROCESSING EXPERIMENT 1: ASPECT-PRESERVING RESIZE
+==========================================================
+Seed: 42
+Fixed split: 84 train / 18 validation / 18 test (read from saved split)
+Baseline validation accuracy: 66.67%
+Baseline validation loss: 0.8223
+Aspect-preserving validation accuracy: 55.56%
+Aspect-preserving validation loss: 1.0023
+Validation selection: accuracy first, then lower validation loss as tie-breaker.
+Selected configuration: original
+Selected checkpoint: D:\rice-leaf-disease-classifier\models\rice_cnn.pth
+Selected checkpoint epoch: 9
+
+BASELINE VALIDATION CLASSIFICATION REPORT
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.67      1.00      0.80         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.67        18
+            macro avg       0.67      0.67      0.64        18
+         weighted avg       0.67      0.67      0.64        18
+
+NEW PREPROCESSING VALIDATION CLASSIFICATION REPORT
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       1.00      0.50      0.67         6
+           Brown spot       0.42      0.83      0.56         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.56        18
+            macro avg       0.69      0.56      0.56        18
+         weighted avg       0.69      0.56      0.56        18
+
+FINAL TEST RESULTS (selected model only)
+Test accuracy: 38.89%
+Test loss: 0.8404
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.25      0.33      0.29         6
+           Brown spot       0.56      0.83      0.67         6
+            Leaf smut       0.00      0.00      0.00         6
+
+             accuracy                           0.39        18
+            macro avg       0.27      0.39      0.32        18
+         weighted avg       0.27      0.39      0.32        18
+
+Confusion matrix (rows=actual, columns=predicted):
+[[2 3 1]
+ [1 5 0]
+ [5 1 0]]
+
+LEAF SMUT INTERPRETATION
+Leaf smut validation recall: baseline 0.33; new preprocessing 0.33.
+Test-set Leaf smut performance is reported only for the validation-selected checkpoint; the test set was not used for model selection.
+
+Preprocessing: preserve aspect ratio, fit longest side to 224, center-pad with RGB (245, 245, 245); train-only augmentation uses flip, rotation up to 10 degrees with matching fill, and brightness/contrast jitter 0.1.

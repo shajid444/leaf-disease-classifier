@@ -1,0 +1,56 @@
+EXPERIMENT 2: ROTATION AUGMENTATION ABLATION
+===============================================
+Seed: 42
+Fixed data split: 84 training / 18 validation (read unchanged from split file)
+Optimizer: Adam; learning rate: 0.001; weight decay: 0.0001
+Batch size: 16; epochs: 10; architecture: unchanged RiceCNN
+
+A_original_with_rotation
+Selected epoch: 9
+Training accuracy: 54.76%
+Validation accuracy: 66.67%
+Training loss: 0.8512
+Validation loss: 0.8223
+Accuracy gap (training - validation): -11.90 percentage points
+Loss gap (training - validation): +0.0289
+Validation classification report:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.67      1.00      0.80         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.67        18
+            macro avg       0.67      0.67      0.64        18
+         weighted avg       0.67      0.67      0.64        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [0, 6, 0], [2, 2, 2]]
+
+B_without_rotation
+Selected epoch: 8
+Training accuracy: 48.81%
+Validation accuracy: 61.11%
+Training loss: 0.8616
+Validation loss: 0.8524
+Accuracy gap (training - validation): -12.30 percentage points
+Loss gap (training - validation): +0.0092
+Validation classification report:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.57      0.67      0.62         6
+           Brown spot       0.62      0.83      0.71         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.61        18
+            macro avg       0.62      0.61      0.59        18
+         weighted avg       0.62      0.61      0.59        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [1, 5, 0], [2, 2, 2]]
+
+Selected configuration by validation accuracy (loss breaks ties): A_original_with_rotation
+Saved no-rotation checkpoint: D:\rice-leaf-disease-classifier\models\rice_cnn_no_rotation_exp2.pth
+Leaf smut validation recall: rotation=0.33; no rotation=0.33.
+Held-out test data was not loaded or evaluated in this experiment.
+Training metrics are the existing training-loop measurements from the selected epoch (training-time augmented batches); validation metrics use the unaugmented resize-and-normalize transform.

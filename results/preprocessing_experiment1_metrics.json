@@ -1,0 +1,43 @@
+{
+  "seed": 42,
+  "split_counts": {
+    "train": 84,
+    "validation": 18,
+    "test": 18
+  },
+  "baseline_validation": {
+    "accuracy": 0.6666666666666666,
+    "loss": 0.8223218321800232
+  },
+  "aspect_preserving_validation": {
+    "accuracy": 0.5555555555555556,
+    "loss": 1.0023492276668549
+  },
+  "selected_configuration": "original",
+  "selected_checkpoint": "D:\\rice-leaf-disease-classifier\\models\\rice_cnn.pth",
+  "selected_test_accuracy": 0.3888888888888889,
+  "selected_test_loss": 0.840380847454071,
+  "test_class_names": [
+    "Bacterial leaf blight",
+    "Brown spot",
+    "Leaf smut"
+  ],
+  "test_confusion_matrix": [
+    [
+      2,
+      3,
+      1
+    ],
+    [
+      1,
+      5,
+      0
+    ],
+    [
+      5,
+      1,
+      0
+    ]
+  ],
+  "test_classification_report": "                       precision    recall  f1-score   support\n\nBacterial leaf blight       0.25      0.33      0.29         6\n           Brown spot       0.56      0.83      0.67         6\n            Leaf smut       0.00      0.00      0.00         6\n\n             accuracy                           0.39        18\n            macro avg       0.27      0.39      0.32        18\n         weighted avg       0.27      0.39      0.32        18\n"
+}

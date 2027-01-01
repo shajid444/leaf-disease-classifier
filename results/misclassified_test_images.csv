@@ -1,0 +1,12 @@
+image_path,actual_label,predicted_label,predicted_confidence
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0336.jpg,Leaf smut,Bacterial leaf blight,0.47453513741493225
+D:\rice-leaf-disease-classifier\dataset\raw\Brown spot\DSC_0301.JPG,Brown spot,Bacterial leaf blight,0.46950000524520874
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0399.JPG,Bacterial leaf blight,Brown spot,0.4842455983161926
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0393.JPG,Bacterial leaf blight,Brown spot,0.5617026686668396
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0500.jpg,Leaf smut,Brown spot,0.9272105097770691
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0330.jpg,Leaf smut,Bacterial leaf blight,0.48716047406196594
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0327.JPG,Leaf smut,Bacterial leaf blight,0.5002692937850952
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0315.jpg,Leaf smut,Bacterial leaf blight,0.49958691000938416
+D:\rice-leaf-disease-classifier\dataset\raw\Leaf smut\DSC_0504.jpg,Leaf smut,Bacterial leaf blight,0.45811644196510315
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0403.JPG,Bacterial leaf blight,Brown spot,0.43400314450263977
+D:\rice-leaf-disease-classifier\dataset\raw\Bacterial leaf blight\DSC_0370.jpg,Bacterial leaf blight,Leaf smut,0.517112672328949

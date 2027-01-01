@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+*.executed.ipynb
+
+# Raw dataset images
+dataset/raw/
+
+# OS files
+.DS_Store
+Thumbs.db

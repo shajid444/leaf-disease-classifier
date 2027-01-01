@@ -1,0 +1,19 @@
+image_path,actual_label,predicted_label,prediction_confidence,correct
+dataset\raw\Leaf smut\DSC_0336.jpg,Leaf smut,Bacterial leaf blight,0.47453514,False
+dataset\raw\Brown spot\DSC_0301.JPG,Brown spot,Bacterial leaf blight,0.46950001,False
+dataset\raw\Bacterial leaf blight\DSC_0399.JPG,Bacterial leaf blight,Brown spot,0.48424560,False
+dataset\raw\Bacterial leaf blight\DSC_0393.JPG,Bacterial leaf blight,Brown spot,0.56170267,False
+dataset\raw\Leaf smut\DSC_0500.jpg,Leaf smut,Brown spot,0.92721051,False
+dataset\raw\Brown spot\DSC_0115.jpg,Brown spot,Brown spot,0.96458155,True
+dataset\raw\Leaf smut\DSC_0330.jpg,Leaf smut,Bacterial leaf blight,0.48716047,False
+dataset\raw\Leaf smut\DSC_0327.JPG,Leaf smut,Bacterial leaf blight,0.50026929,False
+dataset\raw\Bacterial leaf blight\DSC_0389.JPG,Bacterial leaf blight,Bacterial leaf blight,0.43798319,True
+dataset\raw\Bacterial leaf blight\DSC_0375.JPG,Bacterial leaf blight,Bacterial leaf blight,0.47193241,True
+dataset\raw\Brown spot\DSC_0394.jpg,Brown spot,Brown spot,0.47054705,True
+dataset\raw\Leaf smut\DSC_0315.jpg,Leaf smut,Bacterial leaf blight,0.49958691,False
+dataset\raw\Brown spot\DSC_0295.JPG,Brown spot,Brown spot,0.57372248,True
+dataset\raw\Leaf smut\DSC_0504.jpg,Leaf smut,Bacterial leaf blight,0.45811644,False
+dataset\raw\Brown spot\DSC_0110.jpg,Brown spot,Brown spot,0.95860910,True
+dataset\raw\Bacterial leaf blight\DSC_0403.JPG,Bacterial leaf blight,Brown spot,0.43400314,False
+dataset\raw\Bacterial leaf blight\DSC_0370.jpg,Bacterial leaf blight,Leaf smut,0.51711267,False
+dataset\raw\Brown spot\DSC_0119.jpg,Brown spot,Brown spot,0.84866107,True

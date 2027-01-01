@@ -1,0 +1,56 @@
+EXPERIMENT 5: LEARNING RATE COMPARISON
+======================================
+Seed: 42
+Fixed split: 84 training / 18 validation (unchanged)
+Training: Adam, weight_decay=0.0001, batch_size=16, epochs=10
+Architecture: original three-block RiceCNN
+Preprocessing and augmentation: original baseline pipeline
+Only the learning rate changed for the experimental run.
+
+Original baseline (lr=0.001)
+Selected epoch: 9
+Training accuracy: 54.76%
+Validation accuracy: 66.67%
+Training loss: 0.8512
+Validation loss: 0.8223
+Accuracy gap (training - validation): -11.90 percentage points
+Loss gap (training - validation): +0.0289
+Validation per-class precision, recall, and F1:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.67      1.00      0.80         6
+            Leaf smut       0.67      0.33      0.44         6
+
+             accuracy                           0.67        18
+            macro avg       0.67      0.67      0.64        18
+         weighted avg       0.67      0.67      0.64        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [0, 6, 0], [2, 2, 2]]
+
+Smaller learning rate (lr=0.0005)
+Selected epoch: 10
+Training accuracy: 52.38%
+Validation accuracy: 61.11%
+Training loss: 0.9196
+Validation loss: 0.8773
+Accuracy gap (training - validation): -8.73 percentage points
+Loss gap (training - validation): +0.0423
+Validation per-class precision, recall, and F1:
+                       precision    recall  f1-score   support
+
+Bacterial leaf blight       0.67      0.67      0.67         6
+           Brown spot       0.62      0.83      0.71         6
+            Leaf smut       0.50      0.33      0.40         6
+
+             accuracy                           0.61        18
+            macro avg       0.60      0.61      0.59        18
+         weighted avg       0.60      0.61      0.59        18
+
+Validation confusion matrix (rows=actual, columns=predicted):
+[[4, 1, 1], [0, 5, 1], [2, 2, 2]]
+
+Validation-selected configuration: Original baseline (lr=0.001)
+No held-out test images or labels were loaded or evaluated.
+Training metrics are training-loop measurements from the selected epoch; training batches use the original augmentation.
